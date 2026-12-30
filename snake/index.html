@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b211a">
+  <title>灵蛇护宝 · 兰钰如意电子杂志</title>
+  <meta name="description" content="翻阅《灵蛇护宝》，一册关于灵蛇、珠宝与东方瑞意的 48 页艺术画册。兰钰如意 LANYU RUYI。">
+  <meta property="og:title" content="灵蛇护宝 · 兰钰如意">
+  <meta property="og:description" content="一页一页，翻阅灵蛇与珠宝的东方瑞意。48 页在线艺术画册。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://yanqiii-max.github.io/lanyu-magazine/snake/cover.jpg">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="1560">
+  <meta property="og:url" content="https://yanqiii-max.github.io/lanyu-magazine/snake/">
+  <meta name="referrer" content="no-referrer">
+  <link rel="preload" href="./assets/pages/page-01.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="./reader.css">
+  <script defer src="./vendor/page-flip.browser.js"></script>
+  <script defer src="./reader.js"></script>
+</head>
+<body>
+  <main class="reader" id="reader">
+    <header class="masthead">
+      <div class="identity"><a id="books" href="../books/" aria-label="返回珠宝书房">书房</a><a class="brand" href="./" aria-label="回到杂志封面"><span class="brand-cn">兰钰如意</span><span class="brand-en">LANYU RUYI</span></a></div>
+      <div class="edition"><span>珠宝艺术画册</span><span class="edition-rule"></span><span>48 PAGES</span></div>
+      <nav class="actions" aria-label="杂志工具"><a class="share-button" id="pdf" href="book.pdf" download="蘭鈺如意·灵蛇护宝.pdf" aria-label="下载灵蛇护宝 PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 15v5h14v-5"/></svg><span><span class="long">下载 </span>PDF</span></a>
+      <button class="share-button" id="share" type="button" aria-label="分享杂志"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-4 4 4-4 4 4M5 13v7h14v-7"/></svg><span>分享<span class="long">杂志</span></span></button></nav>
+    </header>
+    <div class="title-row"><h1>灵蛇护宝</h1><span>THE SERPENT COLLECTION</span></div>
+    <section class="stage" id="stage" aria-label="灵蛇护宝翻页阅读区">
+      <button class="stage-arrow previous" id="previous" type="button" aria-label="上一页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+      <div class="book" id="book"></div>
+      <div class="loading" id="loading" role="status">正在打开画册<span></span></div>
+      <button class="stage-arrow next" id="next" type="button" aria-label="下一页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
+    </section>
+    <footer class="reading-controls">
+      <p class="reading-hint" id="hint">拖动书页边角，或点击箭头翻阅</p>
+      <div class="control-row">
+        <button class="tool" id="browse" type="button" aria-label="打开全部页面"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span>全部页面</span></button>
+        <div class="page-control"><label class="page-number" for="pageInput"><span class="sr-only">跳转到第几页</span><input id="pageInput" type="number" value="1" min="1" max="48" inputmode="numeric"><span class="page-total">/ 48</span></label><input type="range" id="progress" min="1" max="48" value="1" aria-label="阅读页码"></div>
+        <div class="right-tools"><button class="tool" id="zoom" type="button" aria-label="放大当前页"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M10.5 7.5v6m-3-3h6"/></svg><span>放大</span></button><button class="tool" id="fullscreen" type="button" aria-label="全屏阅读"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span>全屏</span></button></div>
+      </div>
+      <div id="pageAnnouncement" class="sr-only" aria-live="polite"></div>
+    </footer>
+  </main>
+  <dialog class="gallery-dialog" id="gallery" aria-labelledby="galleryTitle"><div class="dialog-heading"><div><span class="eyebrow">THE COLLECTION</span><h2 id="galleryTitle">全部页面 <small>48 页</small></h2></div><button class="close" type="button" data-close="gallery" aria-label="关闭页面浏览">×</button></div><div class="page-grid" id="pageGrid"></div></dialog>
+  <dialog class="zoom-dialog" id="zoomDialog" aria-labelledby="zoomTitle"><div class="zoom-toolbar"><h2 id="zoomTitle">查看细节 <small id="zoomPage"></small></h2><div class="zoom-actions"><button type="button" id="zoomOut" aria-label="缩小">−</button><span id="zoomLevel">100%</span><button type="button" id="zoomIn" aria-label="放大">＋</button><button class="close" data-close="zoomDialog" type="button" aria-label="关闭放大视图">×</button></div></div><div class="zoom-scroll" id="zoomScroll"><img id="zoomImage" alt=""></div><div class="zoom-bottom"><button type="button" id="zoomPrevious">← 上一页</button><span>放大后可拖动滚动查看细节</span><button type="button" id="zoomNext">下一页 →</button></div></dialog>
+  <dialog class="share-dialog" id="shareDialog" aria-labelledby="shareTitle"><div class="dialog-heading"><h2 id="shareTitle">分享这本杂志</h2><button class="close" data-close="shareDialog" type="button" aria-label="关闭分享">×</button></div><p>把链接发给朋友，就能打开翻阅。</p><label class="sr-only" for="shareLink">杂志分享链接</label><input id="shareLink" readonly><button class="primary-button" id="copyLink" type="button">复制杂志链接</button><button class="secondary-button" id="copyPageLink" type="button">复制当前页链接</button></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <noscript><div class="noscript">请启用浏览器 JavaScript，以使用翻页阅读功能。<a href="book.pdf">阅读 PDF</a><a href="../books/">返回书房</a></div></noscript>
+</body>
+</html>
